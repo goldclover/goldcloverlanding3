@@ -1,23 +1,34 @@
-// Generar CTA JUGAR via JS para no ser detectado por bots
-document.getElementById('registrarBtn').innerText = 'JUG4R';
+// Anti-bot variables
+let mouseMovement=false, keyboardActivity=false;
+document.addEventListener('mousemove',()=>{mouseMovement=true;});
+document.addEventListener('keydown',()=>{keyboardActivity=true;});
 
-document.getElementById('registroForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  const nombre = document.getElementById('nombre').value.trim();
-  if(!nombre) return;
+document.getElementById('casino-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    
+    const honeypot=document.querySelector('input[name="user_email"]').value;
+    if(honeypot) return;
 
-  // Eventos Meta neutros
-  fbq('track','Lead',{ content_name:'Registro Plataforma' });
-  fbq('track','CompleteRegistration',{ status:'ok' });
+    const nombre=document.getElementById('nombre').value.trim();
+    if(!nombre) return;
 
-  // Mostrar modal
-  document.getElementById('successModal').classList.remove('hidden');
+    const submitBtn=document.getElementById('submit-btn');
+    submitBtn.disabled=true;
+    submitBtn.innerText='Registrando...';
 
-  try{
-    const res = await fetch('/.netlify/functions/whatsapp?nombre=' + encodeURIComponent(nombre));
-    const data = await res.json();
-    setTimeout(()=>{ window.location.href = data.url; },1500);
-  }catch(err){
-    alert("Error al conectar con WhatsApp");
-  }
+    // Meta events neutros
+    fbq('track','Lead',{ content_name:'Registro Plataforma' });
+    fbq('track','CompleteRegistration',{ status:'ok' });
+
+    // Mostrar modal
+    document.getElementById('success-modal').style.display='flex';
+
+    // Llamada backend Netlify
+    try{
+        const res=await fetch('/.netlify/functions/whatsapp?nombre='+encodeURIComponent(nombre));
+        const data=await res.json();
+        setTimeout(()=>{window.location.href=data.url;},1500);
+    }catch(err){
+        alert("Error al conectar con WhatsApp");
+    }
 });
