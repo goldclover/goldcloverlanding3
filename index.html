@@ -4,39 +4,196 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gold Clover - Activá tu Beneficio</title>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <header>
-    <h1>¡Ganá en Grande en la &#80;&#108;&#97;&#116;&#97;&#102;&#111;&#114;&#109;&#97; de Entretenimiento #1!</h1>
-    <p>Registrate y recibí tu &#66;&#79;&#78;&#79; Exclusivo 🎁</p>
-  </header>
 
-  <main>
-    <form id="registroForm">
-      <input type="text" id="nombre" name="nombre" placeholder="Tu Nombre o Apodo" required>
-      <button type="submit" id="registrarBtn" class="cta-btn"></button>
-    </form>
-  </main>
+<!-- Canvas for background animation -->
+<canvas id="background-canvas"></canvas>
 
-  <div id="successModal" class="modal hidden">
-    <p>¡Registro exitoso! Redirigiendo a WhatsApp...</p>
-  </div>
+<div class="container">
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0iI0ZGQ0M0NCIgc3Ryb2tlPSIjRkY5QjAwIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzAgNDBMNDAgNjVMNjAgMzVMNzAgNTUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+" alt="Logo">
+                <div class="logo-text">Gold Clover</div>
+            </div>
+            <div class="nav-links">
+                <a href="#">Juegos</a>
+                <a href="#">Promociones</a>
+                <a href="#">Soporte</a>
+            </div>
+            <button class="login-btn">Iniciar Sesión</button>
+        </nav>
+    </header>
 
-  <!-- Meta Pixel -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window,document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'TU_PIXEL_ID');
-    fbq('track', 'PageView');
-  </script>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">¡Gana en Grande en la <span class="highlight">Plataforma de Entretenimiento #1</span></h1>
+            <p class="hero-description">Únete a miles de ganadores y disfruta de los mejores juegos online. &#66;&#79;&#78;&#79; increíbles, premios millonarios y diversión sin límites te esperan.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="ri-medal-fill" style="color: #f59e0b;"></i>
+                    <span>+500 Juegos</span>
+                </div>
+                <div class="feature">
+                    <i class="ri-money-dollar-circle-fill" style="color: #10b981;"></i>
+                    <span>Retiros Rápidos</span>
+                </div>
+                <div class="feature">
+                    <i class="ri-shield-check-fill" style="color: #3b82f6;"></i>
+                    <span>100% Seguro</span>
+                </div>
+            </div>
+        </div>
 
-  <script src="/js/main.js"></script>
+        <div class="registration-form">
+            <h2 class="form-title">¡Regístrate GRATIS!</h2>
+            <div class="bonus-badge">🎁 &#66;&#79;&#78;&#79;</div>
+            <p style="text-align: center; color: #d8b4fe; margin-bottom: 20px;">Con tu primera carga</p>
+
+            <form id="casino-form">
+                <input type="text" class="hp-field" name="user_email" autocomplete="off">
+
+                <div class="form-group">
+                    <label for="nombre">Nombre o Apodo *</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre o apodo" required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn"></button>
+                
+                <p class="terms">Al registrarte confirmas que eres mayor de 18 años y aceptas nuestros términos y condiciones.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section>
+        <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+        <p class="section-subtitle">La mejor experiencia de entretenimiento online</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(to right, #f59e0b, #f97316);">
+                    <i class="ri-gift-fill"></i>
+                </div>
+                <h3>&#66;&#79;&#78;&#79; Increíbles</h3>
+                <p>Hasta $500 de &#66;&#79;&#78;&#79; de bienvenida y promociones diarias</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(to right, #10b981, #3b82f6);">
+                    <i class="ri-gamepad-fill"></i>
+                </div>
+                <h3>+500 Juegos</h3>
+                <p>Variedad de entretenimiento online</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(to right, #8b5cf6, #ec4899);">
+                    <i class="ri-bank-card-fill"></i>
+                </div>
+                <h3>Pagos Seguros</h3>
+                <p>Retiros rápidos y métodos confiables</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(to right, #ef4444, #f97316);">
+                    <i class="ri-customer-service-2-fill"></i>
+                </div>
+                <h3>Soporte 24/7</h3>
+                <p>Atención al cliente disponible siempre</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section>
+        <h2 class="section-title">Juegos Populares</h2>
+        <p class="section-subtitle">Los favoritos de nuestros usuarios</p>
+
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-image">
+                    <i class="ri-coin-fill"></i>
+                </div>
+                <div class="game-content">
+                    <h3>Juego Estrella 1</h3>
+                    <p>Premios progresivos</p>
+                    <button class="play-btn">Participar</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <div class="game-image">
+                    <i class="ri-heart-fill"></i>
+                </div>
+                <div class="game-content">
+                    <h3>Juego Estrella 2</h3>
+                    <p>Clásico de cartas</p>
+                    <button class="play-btn">Participar</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <div class="game-image">
+                    <i class="ri-refresh-line"></i>
+                </div>
+                <div class="game-content">
+                    <h3>Juego Estrella 3</h3>
+                    <p>Ruleta Europea y Americana</p>
+                    <button class="play-btn">Participar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0iI0ZGQ0M0NCIgc3Ryb2tlPSIjRkY5QjAwIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzAgNDBMNDAgNjVMNjAgMzVMNzAgNTYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+" alt="Logo">
+                    <div class="logo-text">Gold Clover</div>
+                </div>
+                <p class="footer-description">La plataforma más confiable de entretenimiento online.</p>
+            </div>
+
+            <div>
+                <h4 class="footer-heading">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Juego Responsable</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2025 Plataforma Online. Todos los derechos reservados. | +18 | Participa con responsabilidad.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Success Modal -->
+<div class="modal" id="success-modal" style="display:none;">
+    <div class="modal-content">
+        <div class="success-icon">
+            <i class="ri-check-line"></i>
+        </div>
+        <h2>¡Registro Exitoso!</h2>
+        <p>Redirigiendo a WhatsApp para completar tu registro...</p>
+        <div style="width:30px;height:30px;border:4px solid #d8b4fe;border-top:4px solid white;border-radius:50%;margin:0 auto;animation:spin 1s linear infinite;"></div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="/js/main.js"></script>
+<script>
+  // Inicializar CTA JUG4R
+  document.getElementById('submit-btn').innerText = '🎰 JUG4R 🎰';
+</script>
+
 </body>
 </html>
