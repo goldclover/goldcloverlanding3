@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Clover - Activá tu Beneficio</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>¡Ganá en Grande en la &#80;&#108;&#97;&#116;&#97;&#102;&#111;&#114;&#109;&#97; de Entretenimiento #1!</h1>
+    <p>Registrate y recibí tu &#66;&#79;&#78;&#79; Exclusivo 🎁</p>
+  </header>
+
+  <main>
+    <form id="registroForm">
+      <input type="text" id="nombre" name="nombre" placeholder="Tu Nombre o Apodo" required>
+      <button type="submit" id="registrarBtn" class="cta-btn"></button>
+    </form>
+  </main>
+
+  <div id="successModal" class="modal hidden">
+    <p>¡Registro exitoso! Redirigiendo a WhatsApp...</p>
+  </div>
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'TU_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
